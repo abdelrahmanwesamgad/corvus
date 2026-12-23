@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/icon.png" width="150" alt="The Corvus logo: a raven in front of the moon with a glowing stone in its beak"></p>
 <h1 align="center">Corvus</h1>
 <p align="center"><b>One memory for all your AI agents.</b><br>
-What you tell Claude, Codex and Antigravity can look up too.<br>
+Tell Claude something once. Codex and Antigravity can look it up.<br>
 The notes are plain files on your Mac. You read and edit them in a small app.</p>
 
 <p align="center"><picture>
