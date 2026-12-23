@@ -29,7 +29,9 @@ Claude writes the note and Codex finds it. You can correct the same note in the 
 
 ## Install
 
-You need a Mac, [Rust](https://rustup.rs) 1.92 or later, and Apple's command line tools (`xcode-select --install`).
+**The ready-made app:** download [Corvus.zip](https://github.com/abdelrahmanwesamgad/corvus/releases/latest/download/Corvus.zip), unzip it and move Corvus.app into Applications. Open it. The first time macOS says that it cannot check the app: go to System Settings, Privacy & Security, and click "Open Anyway". The app must be opened once before an agent can start it.
+
+**Or build it yourself.** You need a Mac, [Rust](https://rustup.rs) 1.92 or later, and Apple's command line tools (`xcode-select --install`).
 
 ```bash
 git clone https://github.com/abdelrahmanwesamgad/corvus.git
@@ -69,6 +71,12 @@ handoff=/Users/me/projects/*/HANDOFF.md
 The second form takes that one file from every folder in `projects`.
 
 ## In the terminal
+
+`./build.sh` puts the command `corvus` into `~/.local/bin`. If you took the ready-made app, make that link yourself:
+
+```bash
+mkdir -p ~/.local/bin && ln -sf /Applications/Corvus.app/Contents/MacOS/corvus ~/.local/bin/corvus
+```
 
 `~/.local/bin` must be in your `PATH`. On a new Mac it is not: add `export PATH="$HOME/.local/bin:$PATH"` to `~/.zshrc`.
 
