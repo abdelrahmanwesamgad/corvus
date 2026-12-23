@@ -1,0 +1,15 @@
+[package]
+name = "corvus"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+description = "One memory for all your AI agents"
+
+[dependencies]
+serde_json = "1"
+wry = "0.58"
+tao = "0.38"
+muda = "0.22"
+
+[profile.release]
+strip = true
