@@ -29,7 +29,7 @@ Claude writes the note and Codex finds it. You can correct the same note in the 
 
 ## Install
 
-You need a Mac, [Rust](https://rustup.rs) 1.89 or later, and Apple's command line tools (`xcode-select --install`).
+You need a Mac, [Rust](https://rustup.rs) 1.92 or later, and Apple's command line tools (`xcode-select --install`).
 
 ```bash
 git clone https://github.com/abdelrahmanwesamgad/corvus.git
