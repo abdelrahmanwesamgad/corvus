@@ -21,7 +21,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
       - run: ./build.sh app
       - run: tests/session.sh Corvus.app/Contents/MacOS/corvus
       - name: The app opens and stays open
@@ -37,8 +37,10 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write
+      id-token: write # signs where the files were built
+      attestations: write
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
       - name: The tag matches Cargo.toml
         run: |
           V=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml)
@@ -51,6 +53,9 @@ jobs:
           lipo -archs Corvus.app/Contents/MacOS/corvus | grep -w arm64
           lipo -archs Corvus.app/Contents/MacOS/corvus | grep -w x86_64
       - run: ditto -c -k --keepParent Corvus.app Corvus.zip
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: Corvus.zip
       - run: gh release create "$GITHUB_REF_NAME" Corvus.zip --title "Corvus $VERSION" --notes-file docs/release.md
         env:
           GH_TOKEN: ${{ github.token }}
