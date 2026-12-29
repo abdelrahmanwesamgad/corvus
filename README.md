@@ -89,3 +89,7 @@ corvus save "How the shop is deployed" shop < notes.md
 ## Licence
 
 Use it, change it and share it for free. Selling it is not allowed: MIT with the [Commons Clause](LICENSE).
+
+## Author
+
+Abdelrahman Wesam Gad, [abdelrahmangad.com](https://abdelrahmangad.com). AI agents, mainly Claude Code, write most of the code.
